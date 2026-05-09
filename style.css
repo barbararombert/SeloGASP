@@ -1,0 +1,326 @@
+* {
+    box-sizing: border-box;
+}
+
+/* Pagina */
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* clamp(minimo, ideal, maximo): ajuda a pagina a adaptar ao tamanho do ecra */
+    padding: clamp(14px, 4vw, 30px);
+    color: #393939;
+    font-family: "Hammersmith One", "Trebuchet MS", Arial, sans-serif;
+    background-color: #f7f7f5;
+
+    /* Linhas muito suaves para criar o fundo em grelha */
+    background-image:
+        linear-gradient(rgba(32, 38, 45, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(32, 38, 45, 0.055) 1px, transparent 1px);
+    background-size: 16px 16px;
+}
+
+.page-shell {
+    width: 100%;
+    max-width: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Selo */
+.seal-stage {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.seal-wrap {
+    position: relative;
+
+    /* 92vmin = 92% do lado menor do ecra. Mantem o selo grande sem cortar. */
+    width: 92vmin;
+
+    /* Mesmo que o ecra seja enorme, o selo nao passa de 500px. */
+    max-width: 500px;
+
+    /* Mantem sempre o formato quadrado. */
+    aspect-ratio: 1;
+}
+
+.seal-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+
+    /* Sombra do selo inteiro */
+    filter:
+        drop-shadow(-13px 18px 16px rgba(25, 28, 30, 0.24))
+        drop-shadow(0 3px 4px rgba(25, 28, 30, 0.14));
+}
+
+.seal-shadow-base {
+    fill: #ffffff;
+}
+
+/* Partes coloridas */
+.segment {
+    cursor: pointer;
+    stroke: #ffffff;
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    /* Mantem as linhas brancas com espessura igual ao mudar o tamanho do SVG */
+    vector-effect: non-scaling-stroke;
+
+    /* Suaviza as mudancas quando passa-mos com o cursor*/
+    transition:
+        opacity 180ms ease,
+        filter 180ms ease,
+        stroke-width 180ms ease;
+}
+
+.segment-red {
+    fill: #d98788;
+}
+
+.segment-purple {
+    fill: #b78ac1;
+}
+
+.segment-yellow {
+    fill: #ead684;
+}
+
+.segment-blue {
+    fill: #a4bdd9;
+}
+
+/* Quando passamos o rato ou selecionamos uma parte */
+.segment:hover,
+.segment.is-active {
+    filter: brightness(1.0) saturate(1.0);
+    stroke-width: 9;
+}
+
+/* As outras partes ficam mais apagadas */
+.segment.is-dimmed {
+    opacity: 0.55;
+    filter: saturate(0.8) brightness(0.9);
+}
+
+.outer-ring {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 10;
+    vector-effect: non-scaling-stroke;
+    pointer-events: none;
+}
+
+/* Icones */
+.segment-icon {
+    pointer-events: none;
+    fill: #ffffff;
+    opacity: 1;
+    filter: drop-shadow(0 2px 2px rgba(74, 82, 92, 0.16));
+    transition:
+        opacity 180ms ease,
+        filter 220ms ease;
+}
+
+.icon-glow {
+    fill: #ffffff;
+    opacity: 0;
+    filter: blur(12px);
+    transition: opacity 220ms ease;
+}
+
+.icon-motion {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 220ms cubic-bezier(0.2, 0.85, 0.25, 1.2);
+}
+
+.icon-stroke {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 7.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Brilho leve quando uma parte esta ativa */
+.segment-icon.is-active {
+    filter:
+        drop-shadow(0 2px 2px rgba(118, 127, 139, 0.12))
+        drop-shadow(0 0 8px rgba(255, 255, 255, 0.26));
+}
+
+.segment-icon.is-active .icon-motion {
+    transform: scale(1.18);
+}
+
+.segment-icon.is-active .icon-glow {
+    opacity: 0.1;
+}
+
+.segment-icon.is-dimmed {
+    opacity: 0.7;
+}
+
+/* Circulo central */
+.seal-center {
+    position: absolute;
+
+    /* Coloca o circulo no meio do selo */
+    top: 50%;
+    left: 50%;
+
+    width: 41%;
+    height: 41%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    /* clamp(minimo, ideal, maximo): a borda muda um pouco conforme o tamanho do ecra */
+    border: clamp(8px, 2.5vw, 13px) solid #ffffff;
+    border-radius: 50%;
+    color: #ffffff;
+    text-align: center;
+    background:
+        radial-gradient(circle at 38% 30%, rgba(255, 196, 130, 0.45), transparent 34%),
+        #f08a48;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        0 3px 9px rgba(118, 74, 38, 0.12);
+    transition:
+        transform 220ms ease,
+        box-shadow 220ms ease;
+}
+
+.seal-center.is-detail {
+    transform: translate(-50%, -50%) scale(1.035);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        0 5px 16px rgba(118, 74, 38, 0.18);
+}
+
+.center-label {
+    display: block;
+    max-width: 82%;
+
+    /* clamp aqui faz o numero 3,5 crescer/diminuir conforme o tamanho  */
+    font-size: clamp(2.35rem, 10vw, 3.35rem);
+    line-height: 0.9;
+    letter-spacing: 0;
+    white-space: nowrap;
+    transition: font-size 180ms ease, transform 180ms ease;
+}
+
+.seal-center.is-detail .center-label {
+    /* Tamanho do nome quando se passa o rato numa parte */
+    font-size: clamp(1.04rem, 4.4vw, 1.38rem);
+    line-height: 1;
+    transform: translateY(1px);
+}
+
+.center-divider {
+    position: relative;
+    width: 78%;
+    height: 12px;
+    margin: 4px 0 2px;
+
+    /* Esta imagem pequena cria a estrela branca no centro da linha */
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23fff' d='M10 1.5 12.2 7.8 18.5 10 12.2 12.2 10 18.5 7.8 12.2 1.5 10 7.8 7.8Z'/%3E%3C/svg%3E")
+        center / 9px 9px no-repeat;
+}
+
+.center-divider::before,
+.center-divider::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+
+    /* calc faz a linha parar antes da estrela do meio */
+    width: calc(50% - 10px);
+    height: 1px;
+    background: rgba(255, 255, 255, 0.82);
+}
+
+.center-divider::before {
+    left: 0;
+}
+
+.center-divider::after {
+    right: 0;
+}
+
+.center-value {
+    display: block;
+    max-width: 84%;
+
+    /* Tamanho do texto "Nivel: Moderado-Alto" */
+    font-size: clamp(0.72rem, 3vw, 0.94rem);
+    line-height: 1.08;
+    white-space: pre-line;
+    transition: font-size 180ms ease, transform 180ms ease;
+}
+
+.seal-center.is-detail .center-value {
+    /* Tamanho do valor quando se passa o rato numa parte */
+    font-size: clamp(2rem, 8vw, 2.7rem);
+    line-height: 0.9;
+    transform: translateY(-1px);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Ajustes para telemovel */
+@media (max-width: 460px) {
+    body {
+        padding: 14px;
+        background-size: 14px 14px;
+    }
+
+    .seal-wrap {
+        /* No telemovel o selo fica um pouco menor para caber melhor. */
+        width: 88vmin;
+        max-width: 360px;
+    }
+
+    .segment {
+        stroke-width: 7;
+    }
+
+    .outer-ring {
+        stroke-width: 9;
+    }
+
+    .seal-center {
+        width: 42%;
+        height: 42%;
+    }
+}

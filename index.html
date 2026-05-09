@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selo GASP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hammersmith+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page-shell">
+        <h1 class="sr-only">Prot&oacute;tipo visual do Selo GASP</h1>
+
+        <section class="seal-stage" aria-label="Selo GASP interativo">
+            <div class="seal-wrap">
+                <svg class="seal-svg" viewBox="0 0 420 420" role="group" aria-labelledby="seal-title seal-description" xmlns="http://www.w3.org/2000/svg">
+                    <title id="seal-title">Selo GASP</title>
+                    <desc id="seal-description">Selo circular com quatro cores que representam: Energia, Valor, Espera e Destaque, nas animações de jogos com sistema gacha </desc>
+
+                    <circle class="seal-shadow-base" cx="210" cy="210" r="181"></circle>
+
+                    <!-- Partes coloridas do selo -->
+                    <!-- Vermelho: Energia -->
+                    <path
+                        class="segment segment-red"
+                        d="M 210 210 L 40 210 A 170 170 0 0 1 210 40 Z"
+                        data-key="red"
+                        data-label="Energia"
+                        data-value="3,5"
+                        data-angle="90">
+                    </path>
+
+                    <!-- Roxo: Valor -->
+                    <path
+                        class="segment segment-purple"
+                        d="M 210 210 L 210 40 A 170 170 0 0 1 380 210 Z"
+                        data-key="purple"
+                        data-label="Valor"
+                        data-value="3,5"
+                        data-angle="90">
+                    </path>
+
+                    <!-- Amarelo: Espera -->
+                    <path
+                        class="segment segment-yellow"
+                        d="M 210 210 L 380 210 A 170 170 0 0 1 233.7 378.3 Z"
+                        data-key="yellow"
+                        data-label="Espera"
+                        data-value="3,2"
+                        data-angle="82">
+                    </path>
+
+                    <!-- Azul: Destaque -->
+                    <path
+                        class="segment segment-blue"
+                        d="M 210 210 L 233.7 378.3 A 170 170 0 0 1 40 210 Z"
+                        data-key="blue"
+                        data-label="Destaque"
+                        data-value="3,8"
+                        data-angle="98">
+                    </path>
+
+                    <circle class="outer-ring" cx="210" cy="210" r="175"></circle>
+
+                    <!-- Icones brancos -->
+                    <!-- Icone do raio -->
+                    <g class="segment-icon icon-red" data-key="red" transform="translate(116 121) scale(0.6)" aria-hidden="true">
+                        <circle class="icon-glow" cx="0" cy="0" r="52"></circle>
+                        <g class="icon-motion">
+                            <path d="M -15 -40 L 7 -6 L 22 -20 L 32 37 L 4 5 L -12 18 Z"></path>
+                        </g>
+                    </g>
+
+                    <!-- Icone da estrela -->
+                    <g class="segment-icon icon-purple" data-key="purple" transform="translate(294 124) scale(0.64)" aria-hidden="true">
+                        <circle class="icon-glow" cx="0" cy="0" r="58"></circle>
+                        <g class="icon-motion">
+                            <path d="M 0 -46 L 13 -13 L 46 0 L 13 13 L 0 46 L -13 13 L -46 0 L -13 -13 Z"></path>
+                        </g>
+                    </g>
+
+                    <!-- Icone da ampulheta -->
+                    <g class="segment-icon icon-yellow" data-key="yellow" transform="translate(307 292) rotate(35) scale(0.78)" aria-hidden="true">
+                        <circle class="icon-glow" cx="0" cy="0" r="52"></circle>
+                        <g class="icon-motion">
+                            <polygon points="-34,-18 -34,18 0,0"></polygon>
+                            <polygon points="34,-18 34,18 0,0"></polygon>
+                        </g>
+                    </g>
+
+                    <!-- Icone do alvo -->
+                    <g class="segment-icon icon-blue" data-key="blue" transform="translate(126 304) scale(0.74)" aria-hidden="true">
+                        <circle class="icon-glow" cx="0" cy="0" r="58"></circle>
+                        <g class="icon-motion icon-stroke">
+                            <circle cx="0" cy="0" r="28"></circle>
+                            <circle cx="0" cy="0" r="17"></circle>
+                            <circle cx="0" cy="0" r="5"></circle>
+                        </g>
+                    </g>
+                </svg>
+
+                <!-- Circulo central -->
+                <div class="seal-center" aria-live="polite">
+                    <span class="center-label" data-center-label>3,5</span>
+                    <span class="center-divider" aria-hidden="true"></span>
+                    <span class="center-value" data-center-value>N&iacute;vel:
+Moderado-Alto</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
